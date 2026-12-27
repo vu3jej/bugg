@@ -26,7 +26,7 @@ class Actions:
 
     def open_skydive_launcher() -> None:
         """Open Skydive or bring its launcher forward."""
-        if any(running.bundle == BUNDLE_ID for running in ui.apps()):
+        if ui.apps(bundle=BUNDLE_ID):
             actions.apps.launch(BUNDLE_ID)
             return
 
