@@ -1,9 +1,6 @@
 """Wispr Flow dictation actions."""
 
-from talon import Context, Module, actions, app
-
-if app.platform == 'mac':
-    from talon.mac import applescript
+from talon import Context, Module, actions
 
 mod = Module()
 ctx = Context()
@@ -33,14 +30,10 @@ class MacActions:
     def start_dictation() -> None:
         ctx.tags = ['user.recording']
         actions.speech.disable()
-        applescript.run(
-            'do shell script "open --background wispr-flow://start-hands-free"'
-        )
+        actions.key('fn-space')
 
     def stop_dictation() -> None:
-        applescript.run(
-            'do shell script "open --background wispr-flow://stop-hands-free"'
-        )
+        actions.key('fn-space')
         actions.speech.enable()
         ctx.tags = []
 
